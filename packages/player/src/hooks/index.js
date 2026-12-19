@@ -1,7 +1,7 @@
 /**
  * Player Hooks
  */
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { usePlayerStore, selectCurrentTrack, selectQueue, selectQueueIndex, selectPlaybackState, selectCurrentTime, selectDuration, selectVolume, selectMuted, selectRepeat, selectShuffle, selectPlaybackRate, selectError, selectLoading, selectProgress, selectFormattedTime } from '../store';
 /** Subscribe to store */
 function useStore(selector) {
@@ -23,7 +23,7 @@ export function usePlayer() {
     const error = useStore(selectError);
     const loading = useStore(selectLoading);
     const progress = useStore(selectProgress);
-    const formattedTime = useStore(selectFormattedTime);
+    const formattedTime = useMemo(() => selectFormattedTime(usePlayerStore.getState()), [currentTime, duration]);
     const actions = usePlayerStore.getState();
     return {
         // State
@@ -66,7 +66,7 @@ export function useProgress() {
     const progress = useStore(selectProgress);
     const currentTime = useStore(selectCurrentTime);
     const duration = useStore(selectDuration);
-    const formattedTime = useStore(selectFormattedTime);
+    const formattedTime = useMemo(() => selectFormattedTime(usePlayerStore.getState()), [currentTime, duration]);
     return { progress, currentTime, duration, formattedTime };
 }
 /** Hook for volume */
