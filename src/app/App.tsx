@@ -40,18 +40,16 @@ function App() {
             <Route path="/verify" element={<VerifyPage />} />
 
             {/* Protected routes (require auth or guest mode) */}
-            <Route path="/" element={<Navigate to="/home" replace />}>
-              <Route index element={<Navigate to="/home" replace />} />
-              <Route path="home" element={<HomePage />} />
-              <Route path="explore" element={<ExplorePage />} />
-              <Route path="search" element={<SearchPage />} />
-              <Route path="library" element={<LibraryPage />} />
-              <Route path="albums" element={<AlbumsPage />} />
-              <Route path="artists" element={<ArtistsPage />} />
-              <Route path="favorites" element={<FavoritesPage />} />
-              <Route path="playlists" element={<PlaylistsPage />} />
-              <Route path="settings" element={<SettingsPage />} />
-            </Route>
+            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/albums" element={<AlbumsPage />} />
+            <Route path="/artists" element={<ArtistsPage />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
+            <Route path="/playlists" element={<PlaylistsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
 
             {/* Catch all */}
             <Route path="*" element={<Navigate to="/home" replace />} />
