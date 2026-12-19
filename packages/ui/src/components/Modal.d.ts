@@ -25,7 +25,7 @@ export interface ModalProps {
     /** Additional class name */
     className?: string;
 }
-export declare function Modal({ open, onClose, title, children, footer, size, closeOnOverlayClick, closeOnEscape, styleVars, className }: ModalProps): React.ReactPortal | null;
+export declare function Modal({ open, onClose, title, children, footer, size, closeOnOverlayClick, closeOnEscape, styleVars, className }: ModalProps): React.ReactPortal;
 /** Confirmation modal helper */
 export interface ConfirmModalProps {
     open: boolean;

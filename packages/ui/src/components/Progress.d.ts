@@ -18,7 +18,7 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
     styleVars?: Record<CSSCustomProperty, string>;
 }
 export declare const Progress: React.ForwardRefExoticComponent<ProgressProps & React.RefAttributes<HTMLDivElement>>;
-export interface SliderProps extends Omit<HTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> {
+export interface SliderProps extends Omit<HTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'disabled'> {
     /** Current value (0-1) */
     value: number;
     /** Value change handler */
@@ -29,6 +29,8 @@ export interface SliderProps extends Omit<HTMLAttributes<HTMLInputElement>, 'typ
     max?: number;
     /** Step */
     step?: number;
+    /** Disabled state */
+    disabled?: boolean;
     /** Custom CSS variables */
     styleVars?: Record<CSSCustomProperty, string>;
 }
@@ -39,6 +41,8 @@ export interface VolumeSliderProps extends Omit<SliderProps, 'styleVars'> {
     muted?: boolean;
     /** On mute toggle */
     onMuteToggle?: () => void;
+    /** Custom CSS variables */
+    styleVars?: Record<CSSCustomProperty, string>;
 }
 export declare function VolumeSlider({ muted, onMuteToggle, ...props }: VolumeSliderProps): React.JSX.Element;
 //# sourceMappingURL=Progress.d.ts.map

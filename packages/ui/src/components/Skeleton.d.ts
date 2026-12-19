@@ -5,7 +5,7 @@ import React, { type HTMLAttributes } from 'react';
 import type { CSSCustomProperty } from '@sonora/shared';
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
     /** Variant */
-    variant?: 'text' | 'circular' | 'rectangular' | 'card';
+    variant?: 'text' | 'circular' | 'rectangular' | 'card' | 'square';
     /** Width */
     width?: string | number;
     /** Height */

@@ -46,7 +46,7 @@ function ToastItem({ toast, onRemove }) {
         error: (_jsxs("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", children: [_jsx("circle", { cx: "12", cy: "12", r: "10" }), _jsx("line", { x1: "15", y1: "9", x2: "9", y2: "15" }), _jsx("line", { x1: "9", y1: "9", x2: "15", y2: "15" })] }))
     };
     return (_jsxs("div", { className: `toast toast-${toast.type}`, role: "alert", children: [_jsx("div", { className: "toast-icon", "aria-hidden": "true", children: iconMap[toast.type] }), _jsxs("div", { className: "toast-content", children: [_jsx("div", { className: "toast-title", children: toast.title }), toast.message && _jsx("div", { className: "toast-message", children: toast.message }), toast.action && (_jsx("button", { className: "btn btn-ghost btn-sm mt-2", onClick: () => {
-                            toast.action.onClick();
+                            toast.action?.onClick();
                             onRemove(toast.id);
                         }, children: toast.action.label }))] }), _jsx("button", { className: "toast-close", onClick: () => onRemove(toast.id), "aria-label": "Cerrar notificaci\u00F3n", children: _jsxs("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: [_jsx("line", { x1: "18", y1: "6", x2: "6", y2: "18" }), _jsx("line", { x1: "6", y1: "6", x2: "18", y2: "18" })] }) })] }));
 }

@@ -2,9 +2,9 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 /**
  * Button Component - Neo-Brutalism Design System
  */
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 /** Button component with Neo-Brutalism styling */
-export const Button = forwardRef(({ variant = 'primary', size = 'default', fullWidth = false, leftIcon, rightIcon, loading = false, disabled, styleVars, className = '', children, asChild = false, ...props }, ref) => {
+export const Button = forwardRef(({ variant = 'primary', size = 'default', fullWidth = false, leftIcon, rightIcon, loading = false, disabled, styleVars, className = '', children, ...props }, ref) => {
     const isDisabled = disabled || loading;
     const baseClasses = 'btn';
     const variantClasses = `btn-${variant}`;
@@ -14,20 +14,6 @@ export const Button = forwardRef(({ variant = 'primary', size = 'default', fullW
         .filter(Boolean)
         .join(' ');
     const style = styleVars ? { ...styleVars } : {};
-    // If asChild is true, we expect a single child element (like Link)
-    // and we spread the button props onto it
-    if (asChild) {
-        const child = React.Children.only(children);
-        return React.cloneElement(child, {
-            ...props,
-            className: [combinedClassName, child.props.className].filter(Boolean).join(' '),
-            style: { ...style, ...child.props.style },
-            ref,
-            disabled: isDisabled,
-            'aria-disabled': isDisabled,
-            'aria-busy': loading,
-        });
-    }
     return (_jsx("button", { ref: ref, className: combinedClassName, style: style, disabled: isDisabled, "aria-disabled": isDisabled, "aria-busy": loading, ...props, children: loading ? (_jsxs("span", { className: "flex items-center gap-2", children: [_jsx("span", { className: "spinner", "aria-hidden": "true" }), _jsx("span", { children: "Cargando..." })] })) : (_jsxs(_Fragment, { children: [leftIcon && _jsx("span", { className: "flex-shrink-0", "aria-hidden": "true", children: leftIcon }), _jsx("span", { className: "truncate", children: children }), rightIcon && _jsx("span", { className: "flex-shrink-0", "aria-hidden": "true", children: rightIcon })] })) }));
 });
 Button.displayName = 'Button';

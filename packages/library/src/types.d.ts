@@ -2,6 +2,7 @@
  * Library Types - Music Library Management
  */
 import type { ID, Timestamp, TimeSeconds, AudioFormat, ImageFormat, ImportStatus, SortConfig, PaginationParams, PaginatedResponse } from '@sonora/shared';
+export type { ID, Timestamp, TimeSeconds, AudioFormat, ImageFormat, ImportStatus, SortConfig, PaginationParams, PaginatedResponse } from '@sonora/shared';
 /** Track in library */
 export interface LibraryTrack {
     id: ID;

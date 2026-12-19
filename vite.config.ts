@@ -4,6 +4,7 @@ import path from 'path';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: '/SONORA/',
   plugins: [
     react(),
     VitePWA({
@@ -16,8 +17,8 @@ export default defineConfig({
         theme_color: '#171717',
         background_color: '#F5F0E8',
         display: 'standalone',
-        scope: '/',
-        start_url: '/',
+        scope: '/SONORA/',
+        start_url: '/SONORA/',
         icons: []
       }
     })

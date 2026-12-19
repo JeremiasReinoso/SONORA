@@ -2,8 +2,8 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 /**
  * Card Component - Neo-Brutalism Design System
  */
-import { forwardRef } from 'react';
-export const Card = forwardRef(({ variant = 'elevated', interactive = false, styleVars, className = '', children, onClick, ...props }, ref) => {
+import React from 'react';
+export const Card = React.forwardRef(({ variant = 'elevated', interactive = false, styleVars, className = '', children, onClick, ...props }, ref) => {
     const variantClasses = {
         elevated: '',
         flat: 'card-flat',
@@ -14,21 +14,28 @@ export const Card = forwardRef(({ variant = 'elevated', interactive = false, sty
         .filter(Boolean)
         .join(' ');
     const style = styleVars ? { ...styleVars } : {};
-    const Component = interactive && onClick ? 'button' : 'div';
-    return (_jsx(Component, { ref: ref, className: combinedClassName, style: style, onClick: onClick, tabIndex: interactive && onClick ? 0 : undefined, role: interactive && onClick ? 'button' : undefined, ...(interactive && onClick ? {} : props), children: children }));
+    const handleClick = (e) => {
+        onClick?.(e);
+    };
+    return (_jsx("div", { ref: ref, className: combinedClassName, style: style, onClick: handleClick, tabIndex: interactive ? 0 : undefined, role: interactive ? 'button' : undefined, onKeyDown: (e) => {
+            if (interactive && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                onClick?.(e);
+            }
+        }, ...props, children: children }));
 });
 Card.displayName = 'Card';
-export const CardHeader = forwardRef(({ title, subtitle, action, styleVars, className = '', children, ...props }, ref) => {
+export const CardHeader = React.forwardRef(({ title, subtitle, action, styleVars, className = '', children, ...props }, ref) => {
     const style = styleVars ? { ...styleVars } : {};
     return (_jsxs("div", { ref: ref, className: `flex items-start justify-between gap-4 mb-4 ${className}`, style: style, ...props, children: [_jsxs("div", { className: "flex-1 min-w-0", children: [title && (_jsx("h3", { className: "text-lg font-bold text-primary truncate", children: title })), subtitle && (_jsx("p", { className: "text-sm text-secondary mt-1", children: subtitle })), children] }), action && (_jsx("div", { className: "flex-shrink-0", children: action }))] }));
 });
 CardHeader.displayName = 'CardHeader';
-export const CardContent = forwardRef(({ styleVars, className = '', children, ...props }, ref) => {
+export const CardContent = React.forwardRef(({ styleVars, className = '', children, ...props }, ref) => {
     const style = styleVars ? { ...styleVars } : {};
     return (_jsx("div", { ref: ref, className: className, style: style, ...props, children: children }));
 });
 CardContent.displayName = 'CardContent';
-export const CardFooter = forwardRef(({ styleVars, className = '', children, ...props }, ref) => {
+export const CardFooter = React.forwardRef(({ styleVars, className = '', children, ...props }, ref) => {
     const style = styleVars ? { ...styleVars } : {};
     return (_jsx("div", { ref: ref, className: `flex items-center justify-end gap-3 mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-700 ${className}`, style: style, ...props, children: children }));
 });

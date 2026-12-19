@@ -18,7 +18,7 @@ const AlbumsPage = lazy(() => import('@/features/albums/AlbumsPage').then(m => (
 const ArtistsPage = lazy(() => import('@/features/artists/ArtistsPage').then(m => ({ default: m.ArtistsPage })));
 const FavoritesPage = lazy(() => import('@/features/favorites/FavoritesPage').then(m => ({ default: m.FavoritesPage })));
 const PlaylistsPage = lazy(() => import('@/features/playlists/PlaylistsPage').then(m => ({ default: m.PlaylistsPage })));
-// const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then(m => ({ default: m.SettingsPage }))); // Temporarily disabled
+const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 // Auth pages
 const LoginPage = lazy(() => import('@/features/authentication/pages/LoginPage').then(m => ({ default: m.LoginPage })));
@@ -50,7 +50,7 @@ function App() {
               <Route path="artists" element={<ArtistsPage />} />
               <Route path="favorites" element={<FavoritesPage />} />
               <Route path="playlists" element={<PlaylistsPage />} />
-              {/* <Route path="settings" element={<SettingsPage />} /> */}
+              <Route path="settings" element={<SettingsPage />} />
             </Route>
 
             {/* Catch all */}

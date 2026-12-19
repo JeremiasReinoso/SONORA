@@ -7,9 +7,9 @@ export declare const createPlayerStore: (config?: Partial<PlayerConfig>) => impo
     subscribe: {
         (listener: (selectedState: PlayerStore, previousSelectedState: PlayerStore) => void): () => void;
         <U>(selector: (state: PlayerStore) => U, listener: (selectedState: U, previousSelectedState: U) => void, options?: {
-            equalityFn?: ((a: U, b: U) => boolean) | undefined;
+            equalityFn?: (a: U, b: U) => boolean;
             fireImmediately?: boolean;
-        } | undefined): () => void;
+        }): () => void;
     };
 }>;
 /** Default store instance */
@@ -17,13 +17,13 @@ export declare const usePlayerStore: import("zustand").UseBoundStore<Omit<import
     subscribe: {
         (listener: (selectedState: PlayerStore, previousSelectedState: PlayerStore) => void): () => void;
         <U>(selector: (state: PlayerStore) => U, listener: (selectedState: U, previousSelectedState: U) => void, options?: {
-            equalityFn?: ((a: U, b: U) => boolean) | undefined;
+            equalityFn?: (a: U, b: U) => boolean;
             fireImmediately?: boolean;
-        } | undefined): () => void;
+        }): () => void;
     };
 }>;
 /** Selectors */
-export declare const selectCurrentTrack: (state: PlayerStore) => PlayableTrack | null;
+export declare const selectCurrentTrack: (state: PlayerStore) => PlayableTrack;
 export declare const selectQueue: (state: PlayerStore) => QueueItem[];
 export declare const selectQueueIndex: (state: PlayerStore) => number;
 export declare const selectPlaybackState: (state: PlayerStore) => import("@sonora/shared").PlaybackState;
@@ -34,7 +34,7 @@ export declare const selectMuted: (state: PlayerStore) => boolean;
 export declare const selectRepeat: (state: PlayerStore) => import("@sonora/shared").RepeatMode;
 export declare const selectShuffle: (state: PlayerStore) => boolean;
 export declare const selectPlaybackRate: (state: PlayerStore) => number;
-export declare const selectError: (state: PlayerStore) => string | null;
+export declare const selectError: (state: PlayerStore) => string;
 export declare const selectLoading: (state: PlayerStore) => boolean;
 export declare const selectProgress: (state: PlayerStore) => number;
 export declare const selectFormattedTime: (state: PlayerStore) => {

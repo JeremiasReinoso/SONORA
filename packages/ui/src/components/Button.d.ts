@@ -18,8 +18,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     loading?: boolean;
     /** Custom CSS variables */
     styleVars?: Record<CSSCustomProperty, string>;
-    /** Render as a different element (e.g., Link) */
-    asChild?: boolean;
 }
 /** Button component with Neo-Brutalism styling */
 export declare const Button: React.ForwardRefExoticComponent<ButtonProps & React.RefAttributes<HTMLButtonElement>>;

@@ -9,7 +9,8 @@ export function Skeleton({ variant = 'text', width, height, styleVars, className
         text: 'h-4 rounded',
         circular: 'rounded-full',
         rectangular: 'rounded-md',
-        card: 'rounded-lg'
+        card: 'rounded-lg',
+        square: 'rounded-md'
     };
     const combinedClassName = ['skeleton', variantClasses[variant], className].filter(Boolean).join(' ');
     return _jsx("div", { className: combinedClassName, style: style, ...props });

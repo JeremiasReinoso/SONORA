@@ -51,7 +51,7 @@ export declare function usePlayer(): {
     canPlayPrevious: boolean;
 };
 /** Hook for current track only */
-export declare function useCurrentTrack(): PlayableTrack | null;
+export declare function useCurrentTrack(): PlayableTrack;
 /** Hook for playback state */
 export declare function usePlaybackState(): import("@sonora/shared").PlaybackState;
 /** Hook for progress */

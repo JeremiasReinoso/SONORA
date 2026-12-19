@@ -17,7 +17,7 @@ export interface TabItem {
     /** Badge */
     badge?: string | number;
 }
-export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
+export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
     /** Tab items */
     items: TabItem[];
     /** Default active tab */

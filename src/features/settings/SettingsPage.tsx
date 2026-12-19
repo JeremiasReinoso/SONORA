@@ -50,7 +50,7 @@ const CARD_STYLES = [
 const BG_PATTERNS = [
   { value: 'none', label: 'Ninguno', icon: <Layout size={16} /> },
   { value: 'dots', label: 'Puntos', icon: <Layout size={16} /> },
-  { value: 'grid', label: 'Cuadrícula', icon: <Layout size={16} /> },
+  { value: 'grid', label: 'Cuadricula', icon: <Layout size={16} /> },
   { value: 'lines', label: 'Lineas', icon: <Layout size={16} /> }
 ];
 
@@ -99,47 +99,8 @@ function SelectOption({ value, label, selected, onClick, icon, preview }: { valu
   );
 }
 
-export function SettingsPage() {
-  const { theme, updateTheme, applyTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState('appearance');
-  const [exportModalOpen, setExportModalOpen] = useState(false);
-  const [importModalOpen, setImportModalOpen] = useState(false);
-  const [importJson, setImportJson] = useState('');
-  const [importError, setImportError] = useState('');
-
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme, applyTheme]);
-
-  const handleExport = () => {
-    const json = exportTheme(theme);
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `sonora-theme-${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleImport = (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const imported = importTheme(importJson);
-      updateTheme(imported);
-      setImportModalOpen(false);
-      setImportJson('');
-      setImportError('');
-    } catch {
-      setImportError('Archivo de tema invalido');
-    }
-  };
-
-  const handleReset = () => {
-    updateTheme(DEFAULT_THEME);
-  };
-
-  const AppearanceTab = () => (
+function AppearanceTab({ theme, updateTheme }: { theme: ThemeConfig; updateTheme: (updates: Partial<ThemeConfig>) => void }) {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Colores" subtitle="Personaliza la paleta de colores principal" />
@@ -271,8 +232,10 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
 
-  const InterfaceTab = () => (
+function InterfaceTab({ theme, updateTheme }: { theme: ThemeConfig; updateTheme: (updates: Partial<ThemeConfig>) => void }) {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Escala de interfaz" subtitle="Ajusta el tamanio general de los elementos" />
@@ -346,8 +309,10 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
 
-  const PlaybackTab = () => (
+function PlaybackTab({ theme, updateTheme }: { theme: ThemeConfig; updateTheme: (updates: Partial<ThemeConfig>) => void }) {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Calidad de audio" subtitle="Configura la calidad de reproduccion" />
@@ -399,8 +364,10 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
 
-  const LibraryTab = () => (
+function LibraryTab({ theme, updateTheme }: { theme: ThemeConfig; updateTheme: (updates: Partial<ThemeConfig>) => void }) {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Importacion de musica" subtitle="Configura como se importan tus archivos locales" />
@@ -441,8 +408,10 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
 
-  const AccountTab = () => (
+function AccountTab() {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Cuenta" subtitle="Gestiona tu cuenta y perfil" />
@@ -500,8 +469,10 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
 
-  const PrivacyTab = () => (
+function PrivacyTab() {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Privacidad y datos" subtitle="SONORA respeta tu privacidad por diseno" />
@@ -569,8 +540,10 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
 
-  const AdvancedTab = () => (
+function AdvancedTab() {
+  return (
     <div className="space-y-8">
       <Card>
         <CardHeader title="Desarrollador" subtitle="Opciones para desarrolladores y usuarios avanzados" />
@@ -638,12 +611,53 @@ export function SettingsPage() {
       </Card>
     </div>
   );
+}
+
+export function SettingsPage() {
+  const { theme, updateTheme, applyTheme } = useTheme();
+  const [activeTab, setActiveTab] = useState('appearance');
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [importModalOpen, setImportModalOpen] = useState(false);
+  const [importJson, setImportJson] = useState('');
+  const [importError, setImportError] = useState('');
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme, applyTheme]);
+
+  const handleExport = () => {
+    const json = exportTheme(theme);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sonora-theme-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImport = (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const imported = importTheme(importJson);
+      updateTheme(imported);
+      setImportModalOpen(false);
+      setImportJson('');
+      setImportError('');
+    } catch {
+      setImportError('Archivo de tema invalido');
+    }
+  };
+
+  const handleReset = () => {
+    updateTheme(DEFAULT_THEME);
+  };
 
   const tabs = useMemo<TabItem[]>(() => [
-    { id: 'appearance', label: 'Apariencia', icon: <Palette size={18} />, content: <AppearanceTab /> },
-    { id: 'interface', label: 'Interfaz', icon: <Layout size={18} />, content: <InterfaceTab /> },
-    { id: 'playback', label: 'Reproduccion', icon: <Music size={18} />, content: <PlaybackTab /> },
-    { id: 'library', label: 'Biblioteca', icon: <Database size={18} />, content: <LibraryTab /> },
+    { id: 'appearance', label: 'Apariencia', icon: <Palette size={18} />, content: <AppearanceTab theme={theme} updateTheme={updateTheme} /> },
+    { id: 'interface', label: 'Interfaz', icon: <Layout size={18} />, content: <InterfaceTab theme={theme} updateTheme={updateTheme} /> },
+    { id: 'playback', label: 'Reproduccion', icon: <Music size={18} />, content: <PlaybackTab theme={theme} updateTheme={updateTheme} /> },
+    { id: 'library', label: 'Biblioteca', icon: <Database size={18} />, content: <LibraryTab theme={theme} updateTheme={updateTheme} /> },
     { id: 'account', label: 'Cuenta', icon: <User size={18} />, content: <AccountTab /> },
     { id: 'privacy', label: 'Privacidad', icon: <Shield size={18} />, content: <PrivacyTab /> },
     { id: 'advanced', label: 'Avanzado', icon: <Key size={18} />, content: <AdvancedTab /> }

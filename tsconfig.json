@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
@@ -8,20 +8,13 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@sonora/ui": ["../../packages/ui/src"],
-      "@sonora/player": ["../../packages/player/src"],
-      "@sonora/library": ["../../packages/library/src"],
-      "@sonora/themes": ["../../packages/themes/src"],
-      "@sonora/shared": ["../../packages/shared/src"]
+      "@sonora/ui": ["packages/ui/src"],
+      "@sonora/player": ["packages/player/src"],
+      "@sonora/library": ["packages/library/src"],
+      "@sonora/themes": ["packages/themes/src"],
+      "@sonora/shared": ["packages/shared/src"]
     }
   },
   "include": ["src", "vite-env.d.ts"],
-  "exclude": ["node_modules", "dist", "build", "src/features/settings/SettingsPage.tsx"],
-  "references": [
-    { "path": "../../packages/ui" },
-    { "path": "../../packages/player" },
-    { "path": "../../packages/library" },
-    { "path": "../../packages/themes" },
-    { "path": "../../packages/shared" }
-  ]
+  "exclude": ["node_modules", "dist", "build"]
 }

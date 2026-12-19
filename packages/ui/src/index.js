@@ -3,5 +3,4 @@
  * Music belongs to you
  */
 export * from './components';
-export * from './styles.css';
 //# sourceMappingURL=index.js.map
