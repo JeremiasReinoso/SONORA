@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# SONORA - Music belongs to you
+# No tracking, no analytics, no profiling
