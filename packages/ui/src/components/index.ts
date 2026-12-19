@@ -16,3 +16,4 @@ export * from './Tabs';
 export * from './NavItem';
 export * from './Skeleton';
 export * from './EmptyState';
+export * from './Toggle';

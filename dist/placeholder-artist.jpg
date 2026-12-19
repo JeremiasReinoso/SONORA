@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#E5E5E5"/>
+  <circle cx="200" cy="160" r="80" fill="#D4D4D4"/>
+  <ellipse cx="200" cy="350" rx="120" ry="60" fill="#D4D4D4"/>
+  <text x="200" y="390" font-family="system-ui" font-size="12" fill="#A3A3A3" text-anchor="middle">SONORA</text>
+</svg>

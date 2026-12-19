@@ -14,7 +14,7 @@ import {
   Download,
   Upload,
   Trash2,
-  Reset,
+  RotateCcw,
   Info,
   Shield,
   Database,
@@ -28,9 +28,156 @@ import {
   Moon as MoonIcon,
   Monitor as MonitorIcon,
 } from 'lucide-react';
-import { Button, Input, Tabs, TabItem, Toggle, Modal, Card, CardHeader, CardContent } from '@sonora/ui';
-import { useTheme, DEFAULT_THEME, exportTheme, importTheme } from '@sonora/themes';
 import type { ThemeConfig } from '@sonora/shared';
+
+// Local theme functions to avoid package resolution issues
+const THEME_STORAGE_KEY = 'sonora-theme';
+
+interface ThemeConfig {
+  mode: 'light' | 'dark' | 'system';
+  primaryColor: string;
+  secondaryColor: string;
+  fontFamily: string;
+  fontSize: number;
+  uiScale: number;
+  cardStyle: 'flat' | 'elevated' | 'outlined';
+  animations: boolean;
+  backgroundPattern: 'none' | 'dots' | 'grid' | 'lines';
+  sidebarState: 'expanded' | 'collapsed';
+  customProperties: Record<string, string>;
+}
+
+const DEFAULT_THEME: ThemeConfig = {
+  mode: 'system',
+  primaryColor: '#D9FF43',
+  secondaryColor: '#171717',
+  fontFamily: 'Inter, system-ui, sans-serif',
+  fontSize: 16,
+  uiScale: 1,
+  cardStyle: 'elevated',
+  animations: true,
+  backgroundPattern: 'none',
+  sidebarState: 'expanded',
+  customProperties: {}
+};
+
+function getEffectiveThemeMode(mode: 'light' | 'dark' | 'system'): 'light' | 'dark' {
+  if (mode === 'system') {
+    if (typeof window !== 'undefined') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return 'light';
+  }
+  return mode;
+}
+
+function applyTheme(theme: ThemeConfig): void {
+  if (typeof document === 'undefined') return;
+
+  const root = document.documentElement;
+  const effectiveMode = getEffectiveThemeMode(theme.mode);
+
+  root.setAttribute('data-theme', effectiveMode);
+
+  Object.entries(theme.customProperties).forEach(([key, value]) => {
+    root.style.setProperty(key, value);
+  });
+
+  root.style.setProperty('--color-primary-400', theme.primaryColor);
+  root.style.setProperty('--accent-primary', theme.primaryColor);
+  root.style.setProperty('--color-neutral-900', theme.secondaryColor);
+  root.style.setProperty('--accent-secondary', theme.secondaryColor);
+  root.style.setProperty('--border-primary', theme.secondaryColor);
+  root.style.setProperty('--font-family-sans', theme.fontFamily);
+  root.style.setProperty('font-size', `${theme.fontSize}px`);
+  root.style.setProperty('--ui-scale', String(theme.uiScale));
+  root.style.setProperty('--card-style', theme.cardStyle);
+
+  if (!theme.animations) {
+    root.style.setProperty('--duration-fast', '0ms');
+    root.style.setProperty('--duration-normal', '0ms');
+    root.style.setProperty('--duration-slow', '0ms');
+    root.style.setProperty('--duration-slower', '0ms');
+  }
+
+  root.style.setProperty('--bg-pattern', theme.backgroundPattern);
+  root.style.setProperty('--sidebar-state', theme.sidebarState);
+}
+
+function loadTheme(): ThemeConfig {
+  if (typeof window === 'undefined') return DEFAULT_THEME;
+
+  try {
+    const stored = localStorage.getItem('sonora-theme');
+    if (stored) {
+      const parsed = JSON.parse(stored) as Partial<ThemeConfig>;
+      return { ...DEFAULT_THEME, ...parsed };
+    }
+  } catch {
+    // Ignore parse errors
+  }
+  return DEFAULT_THEME;
+}
+
+function saveTheme(theme: ThemeConfig): void {
+  if (typeof window === 'undefined') return;
+
+  try {
+    localStorage.setItem('sonora-theme', JSON.stringify(theme));
+  } catch {
+    // Ignore storage errors (private browsing, quota exceeded)
+  }
+}
+
+function exportTheme(theme: ThemeConfig): string {
+  return JSON.stringify(theme, null, 2);
+}
+
+function importTheme(json: string): ThemeConfig {
+  try {
+    const parsed = JSON.parse(json) as Partial<ThemeConfig>;
+    return { ...DEFAULT_THEME, ...parsed };
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
+
+function watchSystemTheme(callback: (mode: 'light' | 'dark') => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const handler = (e: MediaQueryListEvent) => callback(e.matches ? 'dark' : 'light');
+
+  mediaQuery.addEventListener('change', handler);
+  return () => mediaQuery.removeEventListener('change', handler);
+}
+
+function initTheme(): ThemeConfig {
+  const theme = loadTheme();
+  applyTheme(theme);
+  return theme;
+}
+
+// Local Toggle component to avoid package resolution issues
+interface ToggleProps extends React.HTMLAttributes<HTMLInputElement> {
+  checked?: boolean;
+  defaultChecked?: boolean;
+}
+
+function Toggle({ checked, defaultChecked, disabled, className = '', ...props }: React.HTMLAttributes<HTMLInputElement> & { checked?: boolean; defaultChecked?: boolean }) {
+  return (
+    <label className={`toggle ${className}`}>
+      <input
+        type="checkbox"
+        checked={checked}
+        defaultChecked={defaultChecked}
+        disabled={disabled}
+        className="toggle-input"
+      />
+      <span className="toggle-thumb" aria-hidden="true" />
+    </label>
+  );
+}
 
 const FONT_OPTIONS = [
   { value: 'Inter, system-ui, sans-serif', label: 'Inter (Predeterminado)', preview: 'Inter' },
@@ -65,7 +212,7 @@ const databaseIcon = <Database size={18} />;
 const trash2Icon = <Trash2 size={18} />;
 const downloadIcon = <Download size={18} />;
 const uploadIcon = <Upload size={18} />;
-const resetIcon = <Reset size={18} />;
+const resetIcon = <RotateCcw size={18} />;
 const keyIcon = <Key size={18} />;
 const userIcon = <User size={18} />;
 const shieldIcon = <Shield size={18} />;
@@ -626,12 +773,25 @@ function AdvancedTab() {
 }
 
 export function SettingsPage() {
-  const { theme, updateTheme, applyTheme } = useTheme();
+  const [theme, setTheme] = useState<ThemeConfig>(() => loadTheme());
   const [activeTab, setActiveTab] = useState('appearance');
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [importJson, setImportJson] = useState('');
   const [importError, setImportError] = useState('');
+
+  const applyTheme = useCallback((theme: ThemeConfig) => {
+    applyTheme(theme);
+  }, []);
+
+  const updateTheme = useCallback((updates: Partial<ThemeConfig>) => {
+    setTheme(prev => {
+      const newTheme = { ...prev, ...updates };
+      saveTheme(newTheme);
+      applyTheme(newTheme);
+      return newTheme;
+    });
+  }, []);
 
   useEffect(() => {
     applyTheme(theme);
