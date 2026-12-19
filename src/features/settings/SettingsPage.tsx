@@ -60,6 +60,18 @@ const MODES = [
   { value: 'system', label: 'Automatico', icon: <MonitorIcon size={20} />, desc: 'Sigue la preferencia del sistema' }
 ];
 
+// Icon components for buttons to avoid JSX in props issues
+const databaseIcon = <Database size={18} />;
+const trash2Icon = <Trash2 size={18} />;
+const downloadIcon = <Download size={18} />;
+const uploadIcon = <Upload size={18} />;
+const resetIcon = <Reset size={18} />;
+const keyIcon = <Key size={18} />;
+const userIcon = <User size={18} />;
+const shieldIcon = <Shield size={18} />;
+// Globe icon for connections
+const globeIcon18 = <Globe size={18} />;
+
 function ColorPicker({ label, value, onChange, className = '' }: { label: string; value: string; onChange: (value: string) => void; className?: string }) {
   return (
     <div className={className}>
@@ -215,13 +227,13 @@ function AppearanceTab({ theme, updateTheme }: { theme: ThemeConfig; updateTheme
         <CardHeader title="Importar / Exportar tema" subtitle="Guarda y comparte tus configuraciones" />
         <CardContent className="space-y-3">
           <div className="flex flex-wrap gap-3">
-            <Button variant="secondary" leftIcon={<Download size={18} />} onClick={handleExport}>
+            <Button variant="secondary" leftIcon={downloadIcon} onClick={handleExport}>
               Exportar tema
             </Button>
-            <Button variant="secondary" leftIcon={<Upload size={18} />} onClick={() => setImportModalOpen(true)}>
+            <Button variant="secondary" leftIcon={uploadIcon} onClick={() => setImportModalOpen(true)}>
               Importar tema
             </Button>
-            <Button variant="ghost" leftIcon={<Reset size={18} />} onClick={handleReset}>
+            <Button variant="ghost" leftIcon={resetIcon} onClick={handleReset}>
               Restablecer
             </Button>
           </div>
@@ -426,10 +438,10 @@ function AccountTab() {
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button variant="primary" leftIcon={<Key size={18} />} asChild>
+            <Button variant="primary" leftIcon={keyIcon} asChild>
               <Link to="/login">Iniciar sesion</Link>
             </Button>
-            <Button variant="secondary" leftIcon={<User size={18} />} asChild>
+            <Button variant="secondary" leftIcon={userIcon} asChild>
               <Link to="/register">Crear cuenta</Link>
             </Button>
           </div>
@@ -445,9 +457,9 @@ function AccountTab() {
         <CardContent>
           <div className="space-y-3">
             {[
-              { name: 'Google', icon: <Globe size={18} />, connected: false },
-              { name: 'Apple', icon: <Globe size={18} />, connected: false },
-              { name: 'Discord', icon: <Globe size={18} />, connected: false }
+              { name: 'Google', icon: globeIcon18, connected: false },
+              { name: 'Apple', icon: globeIcon18, connected: false },
+              { name: 'Discord', icon: globeIcon18, connected: false }
             ].map(service => (
               <div key={service.name} className="flex items-center justify-between p-3 bg-neutral-50 dark:bg-neutral-900 rounded-lg">
                 <div className="flex items-center gap-3">
@@ -590,8 +602,8 @@ function AdvancedTab() {
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button variant="secondary" leftIcon={<Database size={18} }}>Ver detalles</Button>
-            <Button variant="ghost" leftIcon={<Trash2 size={18} }}>Limpiar cache</Button>
+            <Button variant="secondary" leftIcon={databaseIcon}>Ver detalles</Button>
+            <Button variant="ghost" leftIcon={trash2Icon}>Limpiar cache</Button>
           </div>
         </CardContent>
       </Card>
@@ -681,7 +693,7 @@ export function SettingsPage() {
       <Modal open={exportModalOpen} onClose={() => setExportModalOpen(false)} title="Exportar tema" size="sm">
         <p className="text-secondary">El tema se descargara automaticamente como archivo JSON.</p>
         <div className="modal-footer">
-          <Button variant="primary" onClick={handleExport} leftIcon={<Download size={18} />}>Descargar</Button>
+          <Button variant="primary" onClick={handleExport} leftIcon={downloadIcon}>Descargar</Button>
         </div>
       </Modal>
 
@@ -702,7 +714,7 @@ export function SettingsPage() {
           </div>
           <div className="modal-footer">
             <Button type="button" variant="secondary" onClick={() => { setImportModalOpen(false); setImportJson(''); }}>Cancelar</Button>
-            <Button type="submit" variant="primary" leftIcon={<Upload size={18} }} disabled={!importJson.trim()}>Importar</Button>
+            <Button type="submit" variant="primary" leftIcon={uploadIcon} disabled={!importJson.trim()}>Importar</Button>
           </div>
         </form>
       </Modal>
