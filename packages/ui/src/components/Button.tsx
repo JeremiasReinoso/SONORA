@@ -3,7 +3,6 @@
  */
 
 import React, { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import type { CSSCustomProperty } from '@sonora/shared';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual variant */
@@ -18,8 +17,22 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: ReactNode;
   /** Loading state */
   loading?: boolean;
-  /** Custom CSS variables */
-  styleVars?: Record<CSSCustomProperty, string>;
+  /** Render as a different element (e.g., react-router Link) */
+  asChild?: boolean;
+}
+
+/** Build the button class list */
+export function buttonClasses(
+  variant: NonNullable<ButtonProps['variant']>,
+  size: NonNullable<ButtonProps['size']>,
+  fullWidth: boolean,
+  className: string
+): string {
+  const base = 'btn';
+  const variantClass = `btn-${variant}`;
+  const sizeClass = size !== 'default' ? `btn-${size}` : '';
+  const widthClass = fullWidth ? 'btn-full' : '';
+  return [base, variantClass, sizeClass, widthClass, className].filter(Boolean).join(' ');
 }
 
 /** Button component with Neo-Brutalism styling */
@@ -33,46 +46,79 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       rightIcon,
       loading = false,
       disabled,
-      styleVars,
       className = '',
       children,
+      asChild = false,
       ...props
     },
     ref
   ) => {
     const isDisabled = disabled || loading;
+    const combinedClassName = buttonClasses(variant, size, fullWidth, className);
 
-    const baseClasses = 'btn';
-    const variantClasses = `btn-${variant}`;
-    const sizeClasses = size !== 'default' ? `btn-${size}` : '';
-    const widthClasses = fullWidth ? 'btn-full' : '';
+    // ── asChild: merge styles/classes into the single child element (Link, a, etc.) ──
+    if (asChild) {
+      const child = React.Children.only(children) as React.ReactElement<Record<string, unknown>>;
+      const childProps = child.props as Record<string, unknown>;
+      const childChildren = childProps.children as ReactNode;
+      const mergedChildren =
+        leftIcon || rightIcon ? (
+          <>
+            {leftIcon && (
+              <span className="inline-flex shrink-0" aria-hidden="true">
+                {leftIcon}
+              </span>
+            )}
+            {childChildren}
+            {rightIcon && (
+              <span className="inline-flex shrink-0" aria-hidden="true">
+                {rightIcon}
+              </span>
+            )}
+          </>
+        ) : (childChildren as ReactNode);
 
-    const combinedClassName = [baseClasses, variantClasses, sizeClasses, widthClasses, className]
-      .filter(Boolean)
-      .join(' ');
-
-    const style: React.CSSProperties = styleVars ? { ...styleVars as React.CSSProperties } : {};
+      return React.cloneElement(
+        child,
+        {
+          ...props,
+          className: [combinedClassName, childProps.className].filter(Boolean).join(' '),
+          'aria-disabled': isDisabled || undefined,
+          'aria-busy': loading || undefined,
+        },
+        mergedChildren
+      );
+    }
 
     return (
       <button
-        ref={ref}
         className={combinedClassName}
-        style={style}
         disabled={isDisabled}
         aria-disabled={isDisabled}
         aria-busy={loading}
         {...props}
       >
         {loading ? (
-          <span className="flex items-center gap-2">
-            <span className="spinner" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2">
+            <span
+              className="inline-block w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin"
+              aria-hidden="true"
+            />
             <span>Cargando...</span>
           </span>
         ) : (
           <>
-            {leftIcon && <span className="flex-shrink-0" aria-hidden="true">{leftIcon}</span>}
-            <span className="truncate">{children}</span>
-            {rightIcon && <span className="flex-shrink-0" aria-hidden="true">{rightIcon}</span>}
+            {leftIcon && (
+              <span className="inline-flex shrink-0" aria-hidden="true">
+                {leftIcon}
+              </span>
+            )}
+            {children != null && <span className="truncate">{children}</span>}
+            {rightIcon && (
+              <span className="inline-flex shrink-0" aria-hidden="true">
+                {rightIcon}
+              </span>
+            )}
           </>
         )}
       </button>
@@ -92,8 +138,6 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   /** Aria label (required for accessibility) */
   'aria-label': string;
-  /** Custom CSS variables */
-  styleVars?: Record<CSSCustomProperty, string>;
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
@@ -104,37 +148,31 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       variant = 'ghost',
       'aria-label': ariaLabel,
       disabled,
-      styleVars,
       className = '',
       ...props
     },
     ref
   ) => {
-    const sizeClasses = {
-      sm: 'btn-sm',
-      default: '',
-      lg: 'btn-lg'
-    };
-
-    const combinedClassName = ['btn', `btn-${variant}`, sizeClasses[size], className]
+    const combined = [
+      'btn',
+      `btn-${variant}`,
+      size !== 'default' ? `btn-${size}` : '',
+      'btn-icon',
+      className,
+    ]
       .filter(Boolean)
       .join(' ');
-
-    const style: React.CSSProperties = styleVars ? { ...styleVars as React.CSSProperties } : {};
-    // Make icon buttons square
-    style.width = style.height = undefined;
 
     return (
       <button
         ref={ref}
-        className={combinedClassName}
-        style={style}
+        className={combined}
         disabled={disabled}
         aria-disabled={disabled}
         aria-label={ariaLabel}
         {...props}
       >
-        <span className="flex items-center justify-center" aria-hidden="true">
+        <span className="inline-flex items-center justify-center" aria-hidden="true">
           {icon}
         </span>
       </button>

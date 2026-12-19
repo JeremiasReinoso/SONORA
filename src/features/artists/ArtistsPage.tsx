@@ -14,7 +14,7 @@ const MOCK_ARTISTS = Array.from({ length: 12 }, (_, i) => ({
   monthlyListeners: `${(i + 1) * 10 + Math.floor(Math.random() * 5)}.${Math.floor(Math.random() * 9)}K`,
   albumCount: 3 + (i % 4),
   trackCount: 15 + i * 5,
-  artwork: '/placeholder-artist.jpg'
+  artwork: '/placeholder-artist.svg'
 }));
 
 function ArtistCard({ artist }: { artist: any }) {

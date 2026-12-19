@@ -13,7 +13,7 @@ const MOCK_PLAYLISTS = Array.from({ length: 8 }, (_, i) => ({
   description: i % 2 === 0 ? 'Descripción de la playlist' : '',
   trackCount: 15 + i * 5,
   totalDuration: 3600 + i * 600,
-  artwork: '/placeholder-playlist.jpg',
+  artwork: '/placeholder-playlist.svg',
   isOwner: true,
   createdAt: Date.now() - i * 86400000,
   updatedAt: Date.now() - i * 86400000

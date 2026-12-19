@@ -44,7 +44,7 @@ const MOCK_TRACKS = Array.from({ length: 12 }, (_, i) => ({
   artist: `Artista ${(i % 4) + 1}`,
   album: `Álbum ${(i % 3) + 1}`,
   duration: 180 + i * 10,
-  artwork: '/placeholder-album.jpg'
+  artwork: '/placeholder-album.svg'
 }));
 
 const MOCK_ALBUMS = Array.from({ length: 8 }, (_, i) => ({
@@ -53,7 +53,7 @@ const MOCK_ALBUMS = Array.from({ length: 8 }, (_, i) => ({
   artist: `Artista ${(i % 4) + 1}`,
   year: 2024,
   trackCount: 10 + i,
-  artwork: '/placeholder-album.jpg'
+  artwork: '/placeholder-album.svg'
 }));
 
 const MOCK_ARTISTS = Array.from({ length: 6 }, (_, i) => ({
@@ -61,7 +61,7 @@ const MOCK_ARTISTS = Array.from({ length: 6 }, (_, i) => ({
   name: `Artista ${i + 1}`,
   genre: ['Indie', 'Electrónica', 'Rock', 'Pop'][i % 4],
   followers: `${(i + 1) * 10}.${i}K`,
-  artwork: '/placeholder-artist.jpg'
+  artwork: '/placeholder-artist.svg'
 }));
 
 function formatDuration(seconds: number): string {
@@ -238,7 +238,7 @@ function PlaylistsTab() {
             name: `Playlist ${i + 1}`,
             description: 'Mi lista personalizada',
             trackCount: 20 + i * 5,
-            artwork: '/placeholder-playlist.jpg'
+            artwork: '/placeholder-playlist.svg'
           }}
           type="playlist"
         />

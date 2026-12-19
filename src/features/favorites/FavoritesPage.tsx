@@ -21,7 +21,7 @@ const MOCK_FAVORITES = {
     artist: `Artista ${(i % 3) + 1}`,
     album: `Álbum ${(i % 2) + 1}`,
     duration: 180 + i * 15,
-    artwork: '/placeholder-album.jpg',
+    artwork: '/placeholder-album.svg',
     addedAt: Date.now() - i * 86400000
   })),
   albums: Array.from({ length: 6 }, (_, i) => ({
@@ -30,7 +30,7 @@ const MOCK_FAVORITES = {
     artist: `Artista ${(i % 3) + 1}`,
     year: 2024,
     trackCount: 10 + i,
-    artwork: '/placeholder-album.jpg',
+    artwork: '/placeholder-album.svg',
     addedAt: Date.now() - i * 86400000
   })),
   artists: Array.from({ length: 4 }, (_, i) => ({
@@ -38,7 +38,7 @@ const MOCK_FAVORITES = {
     name: `Artista favorito ${i + 1}`,
     genre: ['Indie', 'Electrónica', 'Rock', 'Pop'][i % 4],
     followers: `${(i + 1) * 15}.${i}K`,
-    artwork: '/placeholder-artist.jpg',
+    artwork: '/placeholder-artist.svg',
     addedAt: Date.now() - i * 86400000
   })),
   playlists: Array.from({ length: 3 }, (_, i) => ({
@@ -46,7 +46,7 @@ const MOCK_FAVORITES = {
     name: `Playlist favorita ${i + 1}`,
     description: 'Mi lista favorita',
     trackCount: 20 + i * 10,
-    artwork: '/placeholder-playlist.jpg',
+    artwork: '/placeholder-playlist.svg',
     addedAt: Date.now() - i * 86400000
   }))
 };

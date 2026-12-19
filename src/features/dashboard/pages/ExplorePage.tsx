@@ -18,17 +18,17 @@ const MOODS = [
 ];
 
 const FEATURED_PLAYLISTS = [
-  { id: '1', name: 'Descubrimiento Semanal', description: 'Nueva música personalizada', trackCount: 30, artwork: '/placeholder-playlist.jpg' },
-  { id: '2', name: 'Radar Indie', description: 'Lo mejor del indie actual', trackCount: 50, artwork: '/placeholder-playlist.jpg' },
-  { id: '3', name: 'Electrónica Underground', description: 'Sonidos del underground', trackCount: 40, artwork: '/placeholder-playlist.jpg' },
-  { id: '4', name: 'Sesiones Acústicas', description: 'Versiones íntimas', trackCount: 25, artwork: '/placeholder-playlist.jpg' }
+  { id: '1', name: 'Descubrimiento Semanal', description: 'Nueva música personalizada', trackCount: 30, artwork: '/placeholder-playlist.svg' },
+  { id: '2', name: 'Radar Indie', description: 'Lo mejor del indie actual', trackCount: 50, artwork: '/placeholder-playlist.svg' },
+  { id: '3', name: 'Electrónica Underground', description: 'Sonidos del underground', trackCount: 40, artwork: '/placeholder-playlist.svg' },
+  { id: '4', name: 'Sesiones Acústicas', description: 'Versiones íntimas', trackCount: 25, artwork: '/placeholder-playlist.svg' }
 ];
 
 const TRENDING_ARTISTS = [
-  { id: '1', name: 'Aurora Echo', genre: 'Dream Pop', monthlyListeners: '45.2K', artwork: '/placeholder-artist.jpg' },
-  { id: '2', name: 'Neon Drift', genre: 'Synthwave', monthlyListeners: '38.7K', artwork: '/placeholder-artist.jpg' },
-  { id: '3', name: 'Mountain Sage', genre: 'Indie Folk', monthlyListeners: '52.1K', artwork: '/placeholder-artist.jpg' },
-  { id: '4', name: 'Digital Shaman', genre: 'Experimental', monthlyListeners: '29.4K', artwork: '/placeholder-artist.jpg' }
+  { id: '1', name: 'Aurora Echo', genre: 'Dream Pop', monthlyListeners: '45.2K', artwork: '/placeholder-artist.svg' },
+  { id: '2', name: 'Neon Drift', genre: 'Synthwave', monthlyListeners: '38.7K', artwork: '/placeholder-artist.svg' },
+  { id: '3', name: 'Mountain Sage', genre: 'Indie Folk', monthlyListeners: '52.1K', artwork: '/placeholder-artist.svg' },
+  { id: '4', name: 'Digital Shaman', genre: 'Experimental', monthlyListeners: '29.4K', artwork: '/placeholder-artist.svg' }
 ];
 
 function GenreChip({ genre, selected, onClick }: { genre: string; selected: boolean; onClick: () => void }) {

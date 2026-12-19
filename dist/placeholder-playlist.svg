@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="frame">
+      <rect width="400" height="400" rx="0"/>
+    </clipPath>
+  </defs>
+  <!-- Black background -->
+  <rect width="400" height="400" fill="#171717"/>
+  <!-- Stacked playlist cards -->
+  <rect x="70" y="180" width="260" height="70" rx="14" fill="#404040" stroke="#777777" stroke-width="2" transform="rotate(-6 200 215)"/>
+  <rect x="70" y="160" width="260" height="70" rx="14" fill="#525252" stroke="#A3A3A3" stroke-width="2" transform="rotate(-3 200 195)"/>
+  <!-- Front card -->
+  <rect x="66" y="120" width="268" height="80" rx="16" fill="#D9FF43" stroke="#F5F0E8" stroke-width="3"/>
+  <!-- Play triangle -->
+  <circle cx="120" cy="160" r="26" fill="#171717"/>
+  <path d="M 112 147 L 112 173 L 134 160 Z" fill="#D9FF43"/>
+  <!-- Lines -->
+  <rect x="162" y="146" width="140" height="10" rx="5" fill="#171717" opacity="0.85"/>
+  <rect x="162" y="166" width="100" height="8" rx="4" fill="#171717" opacity="0.55"/>
+  <!-- Title band -->
+  <rect x="70" y="280" width="260" height="46" rx="12" fill="#F5F0E8" stroke="#D9FF43" stroke-width="3"/>
+  <text x="200" y="310" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#171717" text-anchor="middle" letter-spacing="2">PLAYLIST</text>
+</svg>

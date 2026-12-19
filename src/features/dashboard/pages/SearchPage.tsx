@@ -11,21 +11,21 @@ type SearchTab = 'all' | 'tracks' | 'albums' | 'artists' | 'playlists';
 
 const MOCK_RESULTS = {
   tracks: [
-    { id: '1', title: 'Midnight Dreams', artist: 'Luna Wave', album: 'Nocturnal', duration: 180, artwork: '/placeholder-album.jpg' },
-    { id: '2', title: 'Neon Streets', artist: 'Synth Rider', album: 'Electric Pulse', duration: 210, artwork: '/placeholder-album.jpg' },
-    { id: '3', title: 'Ocean Breeze', artist: 'Coastal Vibes', album: 'Summer Memories', duration: 195, artwork: '/placeholder-album.jpg' }
+    { id: '1', title: 'Midnight Dreams', artist: 'Luna Wave', album: 'Nocturnal', duration: 180, artwork: '/placeholder-album.svg' },
+    { id: '2', title: 'Neon Streets', artist: 'Synth Rider', album: 'Electric Pulse', duration: 210, artwork: '/placeholder-album.svg' },
+    { id: '3', title: 'Ocean Breeze', artist: 'Coastal Vibes', album: 'Summer Memories', duration: 195, artwork: '/placeholder-album.svg' }
   ],
   albums: [
-    { id: '1', title: 'Nocturnal', artist: 'Luna Wave', year: 2024, trackCount: 12, artwork: '/placeholder-album.jpg' },
-    { id: '2', title: 'Electric Pulse', artist: 'Synth Rider', year: 2024, trackCount: 10, artwork: '/placeholder-album.jpg' }
+    { id: '1', title: 'Nocturnal', artist: 'Luna Wave', year: 2024, trackCount: 12, artwork: '/placeholder-album.svg' },
+    { id: '2', title: 'Electric Pulse', artist: 'Synth Rider', year: 2024, trackCount: 10, artwork: '/placeholder-album.svg' }
   ],
   artists: [
-    { id: '1', name: 'Luna Wave', genre: 'Dream Pop', followers: '12.5K', artwork: '/placeholder-artist.jpg' },
-    { id: '2', name: 'Synth Rider', genre: 'Synthwave', followers: '8.2K', artwork: '/placeholder-artist.jpg' }
+    { id: '1', name: 'Luna Wave', genre: 'Dream Pop', followers: '12.5K', artwork: '/placeholder-artist.svg' },
+    { id: '2', name: 'Synth Rider', genre: 'Synthwave', followers: '8.2K', artwork: '/placeholder-artist.svg' }
   ],
   playlists: [
-    { id: '1', name: 'Chill Vibes', description: 'Relajación total', trackCount: 50, artwork: '/placeholder-playlist.jpg' },
-    { id: '2', name: 'Workout Energy', description: 'Para entrenar', trackCount: 35, artwork: '/placeholder-playlist.jpg' }
+    { id: '1', name: 'Chill Vibes', description: 'Relajación total', trackCount: 50, artwork: '/placeholder-playlist.svg' },
+    { id: '2', name: 'Workout Energy', description: 'Para entrenar', trackCount: 35, artwork: '/placeholder-playlist.svg' }
   ]
 };
 

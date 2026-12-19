@@ -15,7 +15,7 @@ const MOCK_ALBUMS = Array.from({ length: 12 }, (_, i) => ({
   genre: ['Indie', 'Electrónica', 'Rock', 'Pop'][i % 4],
   trackCount: 10 + i,
   duration: 2400 + i * 100,
-  artwork: '/placeholder-album.jpg'
+  artwork: '/placeholder-album.svg'
 }));
 
 function formatDuration(seconds: number): string {
